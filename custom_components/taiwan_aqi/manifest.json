@@ -1,10 +1,14 @@
 {
   "domain": "taiwan_aqi",
   "name": "Taiwan AQI",
-  "version": "1.01",
-  "documentation": "https://data.moenv.gov.tw/swagger/",
-  "requirements": [],
-  "codeowners": ["@besthand"],
+  "codeowners": [
+    "@besthand",
+    "@othree"
+  ],
   "config_flow": true,
-  "iot_class": "cloud_polling"
+  "documentation": "https://github.com/othree/HATaiwanAQI",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/othree/HATaiwanAQI/issues",
+  "requirements": [],
+  "version": "1.1.0"
 }

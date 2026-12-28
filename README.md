@@ -1,6 +1,6 @@
 # Taiwan AQI - Home Assistant 自訂整合
 
-這個 Home Assistant 的自訂整合可以讓你監控台灣各地的空氣品質資料，並提供即時的 AQI（空氣品質指標）數據。此整合會從台灣的各個監測站擷取資料，並且為每個空氣品質指標（如 PM2.5、PM10、O3、NO2、SO2、CO 以及 AQI）建立獨立的感測器實體。此外，它還支援透過 Home Assistant 服務手動更新 AQI 資料。
+這個 Home Assistant 的自訂整合可以讓你監控台灣各地的空氣品質資料，並提供即時的 AQI（空氣品質指標）數據。此整合會從台灣的各個監測站擷取資料，並且為每個空氣品質指標（如 PM2.5、PM10、O3、NO2、SO2、CO 以及 AQI）建立獨立的感測器實體。另外也提供空氣品質預報與沙塵預報。
 
 ## 功能
 - 擷取中華民國環境部各監測站的空氣品質資料。
@@ -12,11 +12,16 @@
   - NO2（二氧化氮）
   - SO2（二氧化硫）
   - CO（一氧化碳）
-- 支援協調器進行的定期更新，更新間隔可配置。
-- 提供 Home Assistant 服務，手動更新所有 AQI 感測器資料。
+- 空氣品質預報：測站所在空品區今天到大後天的 AQI 預報值（`aqf_p_01`）。
+- 沙塵預報：最新一則沙塵公告（`sandst_p_01`）。
+- 即時資料每 30 分鐘、預報每小時更新一次。
 - 顯示額外屬性（如測站名稱和上次更新時間），提供更好的上下文資訊。
 
 ## 安裝
+
+### Marketplace / HACS
+1. 在 Marketplace 選「從連結新增」（HACS 則是自訂儲存庫，類型選 Integration），輸入 `https://github.com/othree/HATaiwanAQI`。
+2. 安裝 **Taiwan AQI** 後重啟 Home Assistant。
 
 ### 手動安裝
 1. 下載此專案，並將 `taiwan_aqi` 資料夾放置到 Home Assistant 的 `custom_components` 資料夾中。
@@ -42,7 +47,7 @@
 
 # Taiwan AQI - Home Assistant Integration
 
-This custom integration for [Home Assistant](https://www.home-assistant.io/) allows you to monitor air quality from various stations in Taiwan. It fetches real-time AQI (Air Quality Index) data and provides individual sensor entities for key air quality indicators such as PM2.5, PM10, O3, NO2, SO2, CO, and AQI. Additionally, it supports manual updates through a Home Assistant service.
+This custom integration for [Home Assistant](https://www.home-assistant.io/) allows you to monitor air quality from various stations in Taiwan. It fetches real-time AQI (Air Quality Index) data and provides individual sensor entities for key air quality indicators such as PM2.5, PM10, O3, NO2, SO2, CO, and AQI. It also provides air quality and dust forecasts.
 
 ## Features
 - Fetches air quality data for selected stations across Taiwan.
@@ -54,11 +59,16 @@ This custom integration for [Home Assistant](https://www.home-assistant.io/) all
   - NO2 (Nitrogen Dioxide)
   - SO2 (Sulfur Dioxide)
   - CO (Carbon Monoxide)
-- Supports periodic updates through a coordinator with a configurable interval.
-- Includes a service to manually update AQI data across all sensors.
+- Air quality forecast: AQI for today and the next three days in the station's forecast area (`aqf_p_01`).
+- Dust forecast: the latest dust bulletin (`sandst_p_01`).
+- Observations update every 30 minutes, forecasts every hour.
 - Displays additional attributes such as the station name and last update time for better context.
 
 ## Installation
+
+### Marketplace / HACS
+1. Choose **Add from link** in Marketplace (or add a custom repository of type Integration in HACS) and enter `https://github.com/othree/HATaiwanAQI`.
+2. Install **Taiwan AQI**, then restart Home Assistant.
 
 ### Manual Installation
 1. Download the repository and place the `taiwan_aqi` folder inside your Home Assistant `custom_components` directory.
