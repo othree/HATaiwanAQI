@@ -4,7 +4,7 @@ from datetime import timedelta
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.service import async_register_admin_service
+from homeassistant.helpers import entity_registry as er
 from .const import DOMAIN, API_URL, UPDATE_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
@@ -29,6 +29,7 @@ def _records(data):
 
 async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
     """Set up Taiwan AQI from a config entry."""
+    _remove_old_station_entities(hass, config_entry)
     coordinator = AQICoordinator(hass, config_entry)
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN][config_entry.entry_id] = coordinator
@@ -40,6 +41,24 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
     await coordinator.async_refresh()
 
     return True
+
+
+async def async_unload_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
+    """Unload a config entry, so it can be reloaded without a restart."""
+    unloaded = await hass.config_entries.async_unload_platforms(config_entry, ["sensor"])
+    if unloaded:
+        hass.data[DOMAIN].pop(config_entry.entry_id, None)
+    return unloaded
+
+
+def _remove_old_station_entities(hass, config_entry):
+    """Remove entities left behind after the station was changed."""
+    registry = er.async_get(hass)
+    suffix = f"_{config_entry.data['station']}"
+    for entity in er.async_entries_for_config_entry(registry, config_entry.entry_id):
+        if not entity.unique_id.endswith(suffix):
+            registry.async_remove(entity.entity_id)
+
 
 class AQICoordinator(DataUpdateCoordinator):
     """Class to manage fetching AQI data from the API."""

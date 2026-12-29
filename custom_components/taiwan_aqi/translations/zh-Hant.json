@@ -8,25 +8,22 @@
           "api_key": "API 密鑰",
           "station": "測站"
         }
+      },
+      "reconfigure": {
+        "title": "更換測站",
+        "description": "原測站的感測器會被移除。API 密鑰留空則沿用目前的密鑰。",
+        "data": {
+          "station": "測站",
+          "api_key": "API 密鑰"
+        }
       }
     },
     "error": {
       "invalid_api_key": "您輸入的 API 密鑰無效。"
     },
     "abort": {
-      "already_configured": "此測站已被配置。"
-    }
-  },
-  "options": {
-    "step": {
-      "init": {
-        "title": "修改台灣 AQI 選項",
-        "description": "調整監控空氣品質的測站或 API 密鑰。",
-        "menu_options": {
-          "set_station": "設定測站",
-          "set_api_key": "設定 API 密鑰"
-        }
-      }
+      "already_configured": "此測站已被配置。",
+      "reconfigure_successful": "已更換測站。"
     }
   }
 }

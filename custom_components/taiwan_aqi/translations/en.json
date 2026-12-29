@@ -1,20 +1,28 @@
 {
-    "config": {
-      "step": {
-        "user": {
-          "title": "Set up Taiwan AQI",
-          "description": "Select the city-station combination you want to monitor.",
-          "data": {
-            "station": "City-Station"
-          }
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Taiwan AQI",
+        "description": "Select the city-station combination you want to monitor.",
+        "data": {
+          "station": "City-Station"
         }
       },
-      "error": {
-        "invalid_station": "The selected station is invalid."
-      },
-      "abort": {
-        "already_configured": "This station is already configured."
+      "reconfigure": {
+        "title": "Change station",
+        "description": "Sensors of the previous station are removed. Leave the API key empty to keep the current one.",
+        "data": {
+          "station": "City-Station",
+          "api_key": "API key"
+        }
       }
+    },
+    "error": {
+      "invalid_station": "The selected station is invalid."
+    },
+    "abort": {
+      "already_configured": "This station is already configured.",
+      "reconfigure_successful": "The station was changed."
     }
   }
-  
+}

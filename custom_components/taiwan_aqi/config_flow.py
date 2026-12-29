@@ -1,5 +1,4 @@
 from homeassistant import config_entries
-from homeassistant.core import callback
 import voluptuous as vol
 from .const import DOMAIN
 
@@ -114,22 +113,27 @@ class TaiwanAQIConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(step_id="user", data_schema=schema)
 
-    @callback
-    def async_get_options_flow(self, config_entry):
-        """Return the options flow handler."""
-        return TaiwanAQIOptionsFlowHandler(config_entry)
-
-
-class TaiwanAQIOptionsFlowHandler(config_entries.OptionsFlow):
-    """Handle Taiwan AQI options."""
-
-    def __init__(self, config_entry):
-        """Initialize the options flow."""
-
-    async def async_step_init(self, user_input=None):
-        """Manage the options."""
+    async def async_step_reconfigure(self, user_input=None):
+        """Change the station, and optionally the API key, of an existing entry."""
+        entry = self._get_reconfigure_entry()
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
+            station = CITY_STATION_OPTIONS[user_input["station"]]
+            if station != entry.data["station"]:
+                self._async_abort_entries_match({"station": station})
+            updates = {"station": station}
+            # 留空代表沿用原本的金鑰
+            if api_key := user_input.get("api_key", "").strip():
+                updates["api_key"] = api_key
+            return self.async_update_reload_and_abort(
+                entry, title=station, data_updates=updates
+            )
 
-        # 可以根據需求設置選項邏輯，例如修改測站或其他配置
-        return self.async_show_form(step_id="init", data_schema=vol.Schema({}))
+        current = next(
+            (k for k, v in CITY_STATION_OPTIONS.items() if v == entry.data["station"]),
+            vol.UNDEFINED,
+        )
+        schema = vol.Schema({
+            vol.Required("station", default=current): vol.In(list(CITY_STATION_OPTIONS.keys())),
+            vol.Optional("api_key"): str,
+        })
+        return self.async_show_form(step_id="reconfigure", data_schema=schema)

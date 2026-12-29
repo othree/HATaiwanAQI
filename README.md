@@ -34,6 +34,9 @@
    - **API 金鑰**：存取空氣品質資料的 API 金鑰。
    - **監測站**：選擇你想要監控的台灣空氣品質監測站。
 
+### 更換測站
+在整合頁面的項目選單選「重新設定」，選擇新的測站即可，API 金鑰留空會沿用原本的。原測站的感測器會被移除。
+
 ## 使用方式
 - 安裝完成後，你將會看到各個空氣品質指標的感測器實體。
 
@@ -80,6 +83,9 @@ This custom integration for [Home Assistant](https://www.home-assistant.io/) all
 3. You will need to provide:
    - **API Key**: An API key to access the air quality data.
    - **Monitoring Station**: Select your preferred air quality monitoring station in Taiwan.
+
+### Changing the station
+Choose **Reconfigure** in the entry's menu on the integration page and pick another station. Leave the API key empty to keep the current one. Sensors of the previous station are removed.
 
 ## Usage
 - After installation, you will see sensor entities created for each air quality indicator.
